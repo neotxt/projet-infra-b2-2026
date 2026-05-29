@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détail du bien – Ymmo</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="/index.html" class="logo">
+      <div class="logo-mark">Y</div>
+      <span class="logo-text">Ymm<span>o</span></span>
+    </a>
+    <nav class="nav">
+      <a href="/index.html">Accueil</a>
+      <a href="/acheter.html">Acheter</a>
+      <a href="/vendre.html">Vendre</a>
+      <a href="/agences.html">Nos agences</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <div class="header-actions" id="header-auth"></div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div style="background:white;border-bottom:1px solid var(--border);padding:12px 24px">
+  <div class="breadcrumb container">
+    <a href="/index.html">Accueil</a>
+    <span class="sep">›</span>
+    <a href="/acheter.html">Biens</a>
+    <span class="sep">›</span>
+    <span id="breadcrumb-bien">Chargement…</span>
+  </div>
+</div>
+
+<section class="section" style="padding-top:32px">
+  <div id="bien-detail"></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span style="color:rgba(255,255,255,.6)">© 2025 Ymmo – Tous droits réservés</span>
+    <a href="/acheter.html" style="color:rgba(255,255,255,.6)">← Retour aux annonces</a>
+  </div>
+</footer>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script src="/assets/js/properties.js"></script>
+</body>
+</html>

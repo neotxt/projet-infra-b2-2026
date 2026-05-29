@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rechercher un bien – Ymmo</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="/index.html" class="logo">
+      <div class="logo-mark">Y</div>
+      <span class="logo-text">Ymm<span>o</span></span>
+    </a>
+    <nav class="nav">
+      <a href="/index.html">Accueil</a>
+      <a href="/acheter.html" class="active">Acheter</a>
+      <a href="/vendre.html">Vendre</a>
+      <a href="/agences.html">Nos agences</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <div class="header-actions" id="header-auth"></div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="page-banner">
+  <h1>Rechercher un bien</h1>
+  <p>Parcourez notre catalogue de biens disponibles à l'achat.</p>
+</div>
+
+<section class="section" style="padding-top:36px">
+  <div class="listing-layout">
+
+    <!-- FILTRES -->
+    <aside class="filter-panel">
+      <h3>Filtres <button id="btn-reset" style="font-size:.78rem;font-weight:500;color:var(--text-muted);background:none;border:none;cursor:pointer">Réinitialiser</button></h3>
+
+      <div class="filter-section">
+        <h4>Ville</h4>
+        <input type="text" id="f-ville" class="form-control" placeholder="Paris, Lyon…">
+      </div>
+
+      <div class="filter-section">
+        <h4>Type de bien</h4>
+        <div class="chip-group">
+          <span class="chip active" data-type="">Tous</span>
+          <span class="chip" data-type="appartement">Appartement</span>
+          <span class="chip" data-type="maison">Maison</span>
+          <span class="chip" data-type="villa">Villa</span>
+          <span class="chip" data-type="studio">Studio</span>
+          <span class="chip" data-type="bureau">Bureau</span>
+          <span class="chip" data-type="local_commercial">Local commercial</span>
+          <span class="chip" data-type="terrain">Terrain</span>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h4>Budget (€)</h4>
+        <div class="price-range">
+          <input type="number" id="f-prix-min" placeholder="Min">
+          <span>–</span>
+          <input type="number" id="f-prix-max" placeholder="Max">
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h4>Surface min. (m²)</h4>
+        <input type="number" id="f-surface-min" class="form-control" placeholder="ex. 40" min="0">
+      </div>
+
+      <div class="filter-section">
+        <h4>Pièces min.</h4>
+        <div class="chip-group">
+          <span class="chip active" onclick="setPieces(this,'')">Tous</span>
+          <span class="chip" onclick="setPieces(this,'1')">1+</span>
+          <span class="chip" onclick="setPieces(this,'2')">2+</span>
+          <span class="chip" onclick="setPieces(this,'3')">3+</span>
+          <span class="chip" onclick="setPieces(this,'4')">4+</span>
+          <span class="chip" onclick="setPieces(this,'5')">5+</span>
+        </div>
+        <input type="hidden" id="f-pieces">
+      </div>
+
+      <button id="btn-filtrer" class="btn btn-primary btn-full" style="margin-top:8px">🔍 Appliquer</button>
+    </aside>
+
+    <!-- RÉSULTATS -->
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+        <p id="biens-count" style="color:var(--text-muted);font-size:.9rem">Chargement…</p>
+      </div>
+      <div id="biens-grid" class="cards-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span style="color:rgba(255,255,255,.6)">© 2025 Ymmo</span>
+    <a href="/index.html" style="color:rgba(255,255,255,.6)">Retour à l'accueil</a>
+  </div>
+</footer>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script src="/assets/js/properties.js"></script>
+<script>
+function setPieces(chip, val) {
+  chip.closest(".chip-group").querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  document.getElementById("f-pieces").value = val;
+}
+</script>
+</body>
+</html>

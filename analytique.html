@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse de marché – Ymmo</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="admin">
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <a href="/index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none">
+        <div class="logo-mark" style="width:32px;height:32px;font-size:.9rem">Y</div>
+        <span class="logo-text">Ymm<span>o</span></span>
+      </a>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="sidebar-avatar">?</div>
+      <div>
+        <div class="sidebar-username" id="sidebar-user-name">—</div>
+        <div class="sidebar-role" id="sidebar-user-role">—</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Analyses</div>
+        <a href="#" class="sidebar-link active">📈 Tableau de bord</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Accès rapide</div>
+        <a href="/dashboard-admin.html" class="sidebar-link"><span class="icon">⚙️</span> Administration</a>
+        <a href="/acheter.html" class="sidebar-link"><span class="icon">🏠</span> Les biens</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" id="btn-logout">🚪 Déconnexion</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <div class="dashboard-topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+        <span class="topbar-title">📈 Analyse du marché immobilier</span>
+      </div>
+      <div class="topbar-actions">
+        <select id="annee-select" class="form-control" style="padding:6px 12px;width:auto" onchange="rechargerGraphiques()">
+          <option value="2024">2024</option>
+          <option value="2025" selected>2025</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+
+      <!-- KPI -->
+      <div class="kpi-grid" id="kpi-zone">
+        <div class="kpi-card blue"><div class="kpi-icon">🏠</div><div class="kpi-value" id="k-dispo">—</div><div class="kpi-label">Biens disponibles</div></div>
+        <div class="kpi-card green"><div class="kpi-icon">✅</div><div class="kpi-value" id="k-vendus">—</div><div class="kpi-label">Biens vendus</div></div>
+        <div class="kpi-card"><div class="kpi-icon">👥</div><div class="kpi-value" id="k-clients">—</div><div class="kpi-label">Clients</div></div>
+        <div class="kpi-card red"><div class="kpi-icon">📩</div><div class="kpi-value" id="k-dem">—</div><div class="kpi-label">Nouvelles demandes</div></div>
+        <div class="kpi-card"><div class="kpi-icon">💰</div><div class="kpi-value" id="k-ca" style="font-size:1.2rem">—</div><div class="kpi-label">CA annuel</div></div>
+      </div>
+
+      <!-- Ventes mensuelles -->
+      <div class="dash-grid-2" style="margin-top:20px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>📅 Volume de ventes mensuel</h3>
+          </div>
+          <div class="dash-card-body">
+            <canvas id="chart-ventes" height="220"></canvas>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>💰 Chiffre d'affaires mensuel</h3>
+          </div>
+          <div class="dash-card-body">
+            <canvas id="chart-ca" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Par type + Par ville -->
+      <div class="dash-grid-2" style="margin-top:20px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>🏷️ Répartition par type de bien</h3>
+          </div>
+          <div class="dash-card-body" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+            <canvas id="chart-type" width="220" height="220" style="max-width:220px"></canvas>
+            <div id="type-legend" style="flex:1;min-width:160px"></div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>📍 Top villes par transactions</h3>
+          </div>
+          <div class="dash-card-body">
+            <canvas id="chart-ville" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prix m² + Tendance -->
+      <div class="dash-grid-2" style="margin-top:20px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>📐 Prix moyen au m² par type</h3>
+          </div>
+          <div class="dash-card-body">
+            <canvas id="chart-m2" height="220"></canvas>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>📈 Évolution et tendance des prix</h3>
+          </div>
+          <div class="dash-card-body">
+            <canvas id="chart-tendance" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Biens populaires -->
+      <div class="dash-card" style="margin-top:20px">
+        <div class="dash-card-header">
+          <h3>🔥 Biens les plus populaires</h3>
+        </div>
+        <div class="dash-card-body">
+          <div class="table-responsive">
+            <table class="dash-table">
+              <thead>
+                <tr><th>Bien</th><th>Ville</th><th>Type</th><th>Prix</th><th>Vues</th><th>Favoris</th><th>Demandes</th></tr>
+              </thead>
+              <tbody id="populaires-body">
+                <tr><td colspan="7" style="text-align:center"><div class="spinner" style="margin:20px auto"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script src="/assets/js/dashboard.js"></script>
+<script>
+const COLORS = ["#0f2c4a","#c9932a","#1a4a7a","#e8b345","#2d6a9f","#f0c060","#48bb78","#f56565"];
+let charts = {};
+
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!Auth.requireAuth()) return;
+  initSidebar();
+  initTopbar();
+  document.getElementById("btn-logout")?.addEventListener("click", () => { Auth.logout(); window.location.href = "/index.html"; });
+  await chargerTout();
+});
+
+async function chargerTout() {
+  await Promise.all([
+    chargerResume(),
+    chargerVentesMensuelles(),
+    chargerParType(),
+    chargerParVille(),
+    chargerPrixM2(),
+    chargerTendance(),
+    chargerBiensPopulaires()
+  ]);
+}
+
+async function rechargerGraphiques() {
+  await chargerVentesMensuelles();
+}
+
+async function chargerResume() {
+  try {
+    const r = await Api.resume();
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set("k-dispo", r.biens_disponibles);
+    set("k-vendus", r.biens_vendus);
+    set("k-clients", r.nb_clients);
+    set("k-dem", r.nouvelles_demandes);
+    set("k-ca", Fmt.prix(r.chiffre_affaires_annee));
+  } catch { }
+}
+
+async function chargerVentesMensuelles() {
+  const annee = document.getElementById("annee-select").value;
+  try {
+    const data = await Api.ventesMensuelles(annee);
+    const labels = data.map(d => d.mois);
+    const nbVentes = data.map(d => d.nb_ventes);
+    const ca = data.map(d => d.ca / 1e6);
+
+    destroyChart("ventes"); destroyChart("ca");
+    charts["ventes"] = new Chart(document.getElementById("chart-ventes"), {
+      type: "bar",
+      data: { labels, datasets: [{ label: "Ventes", data: nbVentes, backgroundColor: "#0f2c4a", borderRadius: 6 }] },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    });
+    charts["ca"] = new Chart(document.getElementById("chart-ca"), {
+      type: "line",
+      data: { labels, datasets: [{ label: "CA (M€)", data: ca, borderColor: "#c9932a", backgroundColor: "rgba(201,147,42,.1)", borderWidth: 2.5, fill: true, tension: 0.4, pointBackgroundColor: "#c9932a" }] },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+  } catch { }
+}
+
+async function chargerParType() {
+  try {
+    const data = await Api.parType();
+    const labels = data.map(d => d.type_bien);
+    const nb = data.map(d => d.nb);
+
+    destroyChart("type");
+    charts["type"] = new Chart(document.getElementById("chart-type"), {
+      type: "doughnut",
+      data: { labels, datasets: [{ data: nb, backgroundColor: COLORS, borderWidth: 2, borderColor: "#fff" }] },
+      options: { responsive: false, cutout: "60%", plugins: { legend: { display: false } } }
+    });
+
+    const legend = document.getElementById("type-legend");
+    legend.innerHTML = data.map((d, i) => `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="width:14px;height:14px;border-radius:3px;background:${COLORS[i]};flex-shrink:0"></div>
+        <div style="flex:1">
+          <span style="font-size:.85rem;font-weight:600;color:var(--primary)">${d.type_bien}</span>
+          <span style="font-size:.78rem;color:var(--text-muted);margin-left:6px">${d.nb} transaction${d.nb > 1 ? "s" : ""}</span>
+        </div>
+      </div>`).join("");
+  } catch { }
+}
+
+async function chargerParVille() {
+  try {
+    const data = await Api.parVille();
+    destroyChart("ville");
+    charts["ville"] = new Chart(document.getElementById("chart-ville"), {
+      type: "bar",
+      data: {
+        labels: data.map(d => d.ville),
+        datasets: [{ label: "Transactions", data: data.map(d => d.nb_transactions), backgroundColor: COLORS[0], borderRadius: 4 }]
+      },
+      options: { indexAxis: "y", responsive: true, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+    });
+  } catch { }
+}
+
+async function chargerPrixM2() {
+  try {
+    const data = await Api.prixM2();
+    destroyChart("m2");
+    charts["m2"] = new Chart(document.getElementById("chart-m2"), {
+      type: "bar",
+      data: {
+        labels: data.map(d => d.type_bien),
+        datasets: [{ label: "€/m²", data: data.map(d => d.prix_m2_moyen), backgroundColor: COLORS.slice(0, data.length), borderRadius: 6 }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+  } catch { }
+}
+
+async function chargerTendance() {
+  try {
+    const data = await Api.tendancePrix();
+    if (!data.length) return;
+    const labels = data.map(d => d.periode);
+    const prix = data.map(d => Math.round(d.prix_moyen / 1000));
+    destroyChart("tendance");
+    charts["tendance"] = new Chart(document.getElementById("chart-tendance"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          { label: "Prix moyen (k€)", data: prix, borderColor: "#0f2c4a", backgroundColor: "rgba(15,44,74,.1)", borderWidth: 2.5, fill: true, tension: 0.3, pointBackgroundColor: "#0f2c4a" }
+        ]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false } } }
+    });
+  } catch { }
+}
+
+async function chargerBiensPopulaires() {
+  const tbl = document.getElementById("populaires-body");
+  try {
+    const data = await Api.biensPopulaires();
+    tbl.innerHTML = data.map(b => `
+      <tr>
+        <td style="font-weight:600;color:var(--primary)"><a href="/bien.html?id=${b.id}">${b.titre}</a></td>
+        <td>${b.ville}</td>
+        <td>${Fmt.type(b.type_bien)}</td>
+        <td>${Fmt.prix(b.prix)}</td>
+        <td>👁 ${b.vues || 0}</td>
+        <td>❤️ ${b.nb_favoris || 0}</td>
+        <td>📩 ${b.nb_demandes || 0}</td>
+      </tr>`).join("");
+  } catch {
+    tbl.innerHTML = `<tr><td colspan="7" style="color:var(--error)">Erreur de chargement</td></tr>`;
+  }
+}
+</script>
+</body>
+</html>

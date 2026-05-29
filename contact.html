@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Ymmo</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="/index.html" class="logo">
+      <div class="logo-mark">Y</div>
+      <span class="logo-text">Ymm<span>o</span></span>
+    </a>
+    <nav class="nav">
+      <a href="/index.html">Accueil</a>
+      <a href="/acheter.html">Acheter</a>
+      <a href="/vendre.html">Vendre</a>
+      <a href="/agences.html">Nos agences</a>
+      <a href="/contact.html" class="active">Contact</a>
+    </nav>
+    <div class="header-actions" id="header-auth"></div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="page-banner">
+  <h1>Nous contacter</h1>
+  <p>Notre équipe est disponible du lundi au samedi de 9h à 19h pour répondre à toutes vos questions.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start" class="contact-grid">
+
+      <!-- Coordonnées -->
+      <div>
+        <h2 style="color:var(--primary);font-size:1.3rem;margin-bottom:24px">Siège social</h2>
+
+        <div style="display:flex;flex-direction:column;gap:20px;margin-bottom:36px">
+          <div style="display:flex;gap:16px;align-items:flex-start">
+            <div style="width:48px;height:48px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;flex-shrink:0">📍</div>
+            <div>
+              <div style="font-weight:700;color:var(--primary)">Adresse</div>
+              <div style="color:var(--text-muted)">12 Cours Mirabeau<br>13100 Aix-en-Provence</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start">
+            <div style="width:48px;height:48px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;flex-shrink:0">📞</div>
+            <div>
+              <div style="font-weight:700;color:var(--primary)">Téléphone</div>
+              <a href="tel:0442000000" style="color:var(--text-muted)">04 42 00 00 00</a>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start">
+            <div style="width:48px;height:48px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;flex-shrink:0">✉️</div>
+            <div>
+              <div style="font-weight:700;color:var(--primary)">Email</div>
+              <a href="mailto:contact@ymmo.fr" style="color:var(--text-muted)">contact@ymmo.fr</a>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start">
+            <div style="width:48px;height:48px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;flex-shrink:0">🕒</div>
+            <div>
+              <div style="font-weight:700;color:var(--primary)">Horaires</div>
+              <div style="color:var(--text-muted)">Lun – Ven : 9h – 19h<br>Sam : 9h – 17h</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="color:var(--primary);font-size:1rem;margin-bottom:16px">Agences régionales</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:12px">Retrouvez toutes nos agences et leurs coordonnées sur notre page dédiée.</p>
+        <a href="/agences.html" class="btn btn-outline">Voir nos agences →</a>
+      </div>
+
+      <!-- Formulaire -->
+      <div style="background:white;border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-lg)">
+        <h2 style="color:var(--primary);font-size:1.3rem;margin-bottom:8px">Envoyer un message</h2>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:24px">Nous vous répondrons dans les plus brefs délais.</p>
+
+        <form id="contact-form" onsubmit="envoyerContact(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Prénom <span class="required">*</span></label>
+              <input type="text" class="form-control" id="c-prenom" required placeholder="Jean">
+            </div>
+            <div class="form-group">
+              <label>Nom <span class="required">*</span></label>
+              <input type="text" class="form-control" id="c-nom" required placeholder="Dupont">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email <span class="required">*</span></label>
+              <input type="email" class="form-control" id="c-email" required placeholder="jean@exemple.fr">
+            </div>
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="tel" class="form-control" id="c-tel" placeholder="06 00 00 00 00">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Sujet <span class="required">*</span></label>
+            <select class="form-control" id="c-sujet" required>
+              <option value="">Sélectionner un sujet</option>
+              <option value="achat">Projet d'achat</option>
+              <option value="vente">Vendre mon bien</option>
+              <option value="estimation">Estimation gratuite</option>
+              <option value="agence">Contacter une agence</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message <span class="required">*</span></label>
+            <textarea class="form-control" id="c-message" rows="5" required placeholder="Décrivez votre projet ou votre question…"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-group">
+              <input type="checkbox" id="c-rgpd" required>
+              J'accepte que mes données soient utilisées pour traiter ma demande.
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="btn-contact">
+            📩 Envoyer le message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span style="color:rgba(255,255,255,.6)">© 2025 Ymmo – Tous droits réservés</span>
+    <a href="/index.html" style="color:rgba(255,255,255,.6)">Retour à l'accueil</a>
+  </div>
+</footer>
+
+<style>
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr!important}}
+</style>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script>
+async function envoyerContact(e) {
+  e.preventDefault();
+  const btn = document.getElementById("btn-contact");
+  btn.disabled = true; btn.textContent = "Envoi…";
+  await new Promise(r => setTimeout(r, 1000));
+  Toast.show("Message envoyé ! Nous vous répondrons sous 24h. ✅", "success", 7000);
+  document.getElementById("contact-form").reset();
+  btn.disabled = false; btn.textContent = "📩 Envoyer le message";
+}
+</script>
+</body>
+</html>

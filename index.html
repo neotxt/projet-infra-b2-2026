@@ -1,27 +1,184 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agence Ymmo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ymmo – Plateforme immobilière, achat et vente de biens résidentiels et professionnels en France.">
+  <title>Ymmo – Votre expert immobilier</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-    <header>
-    <div class="logo">
-        <h1>Ymmo</h1>
-    </div>
-    <nav>
-        <ul>
-            <li><a href="acheter.html">Acheter</a></li>
-            <li><a href="vendre.html">Vendre</a></li>
-            <li><a href="agences.html">Nos Agences</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="/index.html" class="logo">
+      <div class="logo-mark">Y</div>
+      <span class="logo-text">Ymm<span>o</span></span>
+    </a>
+    <nav class="nav">
+      <a href="/index.html" class="active">Accueil</a>
+      <a href="/acheter.html">Acheter</a>
+      <a href="/vendre.html">Vendre</a>
+      <a href="/agences.html">Nos agences</a>
+      <a href="/contact.html">Contact</a>
     </nav>
-    <div class="auth">
-        <a href="connexion.html">Connexion</a>
-    </div>
+    <div class="header-actions" id="header-auth"></div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
 </header>
-    
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🏠 Groupe immobilier Ymmo</span>
+    <h1>Trouvez votre bien <em>idéal</em></h1>
+    <p>Achat et vente – 12 agences partout en France à votre service.</p>
+
+    <form id="hero-search-form" class="search-bar">
+      <div class="field">
+        <label>Ville</label>
+        <input type="text" id="search-ville" placeholder="Paris, Lyon, Nice…">
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label>Type de bien</label>
+        <select id="search-type">
+          <option value="">Tous les types</option>
+          <option value="appartement">Appartement</option>
+          <option value="maison">Maison</option>
+          <option value="villa">Villa</option>
+          <option value="studio">Studio</option>
+          <option value="bureau">Bureau</option>
+          <option value="local_commercial">Local commercial</option>
+          <option value="terrain">Terrain</option>
+        </select>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label>Budget max (€)</label>
+        <input type="number" id="search-budget" placeholder="500 000">
+      </div>
+      <button type="submit" class="btn-search">🔍 Rechercher</button>
+    </form>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Nos services</span>
+      <h2>Tout ce dont vous avez besoin</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Acheter un bien</h3>
+        <p>Appartements, maisons, villas, bureaux — parcourez nos biens disponibles sur toute la France.</p>
+        <a href="/acheter.html" class="btn btn-primary btn-sm" style="margin-top:16px">Voir les biens</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💼</div>
+        <h3>Vendre votre bien</h3>
+        <p>Nos agents évaluent et valorisent votre bien pour obtenir le meilleur prix rapidement.</p>
+        <a href="/vendre.html" class="btn btn-primary btn-sm" style="margin-top:16px">Estimer mon bien</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Analyse de marché</h3>
+        <p>Nos outils analysent les tendances du marché pour guider vos décisions d'achat et de vente.</p>
+        <a href="/analytique.html" class="btn btn-primary btn-sm" style="margin-top:16px">Voir les analyses</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIENS EN VEDETTE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Sélection</span>
+      <h2>Nos derniers biens</h2>
+    </div>
+    <div id="vedette-grid" class="cards-grid">
+      <div class="loader"><div class="spinner"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="/acheter.html" class="btn btn-outline btn-lg">Voir tous les biens →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="stat-biens">—</div>
+        <div class="stat-label">Biens disponibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">13</div>
+        <div class="stat-label">Agences en France</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">850+</div>
+        <div class="stat-label">Ventes réalisées</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4,9/5</div>
+        <div class="stat-label">Satisfaction client</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Prêt à concrétiser votre projet ?</h2>
+  <p>Nos experts immobiliers sont disponibles du lundi au samedi.</p>
+  <div class="cta-actions">
+    <a href="/contact.html" class="btn btn-accent btn-lg">Nous contacter</a>
+    <a href="/inscription.html" class="btn btn-outline-white btn-lg">Créer un compte</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><div class="logo-mark">Y</div><span class="logo-text">Ymm<span>o</span></span></div>
+      <p>Groupe immobilier avec 12 agences partout en France. Spécialisé dans l'achat et la vente de biens résidentiels et professionnels.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="/acheter.html">Acheter</a>
+      <a href="/vendre.html">Vendre</a>
+      <a href="/analytique.html">Marché</a>
+    </div>
+    <div class="footer-col">
+      <h4>Société</h4>
+      <a href="/agences.html">Nos agences</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Siège social</h4>
+      <a href="#">12 Cours Mirabeau</a>
+      <a href="#">13100 Aix-en-Provence</a>
+      <a href="tel:0442000000">04 42 00 00 00</a>
+      <a href="mailto:contact@ymmo.fr">contact@ymmo.fr</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Ymmo – Tous droits réservés</span>
+    <div style="display:flex;gap:16px">
+      <a href="#">Mentions légales</a>
+      <a href="#">CGU</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script src="/assets/js/main.js"></script>
 </body>
 </html>

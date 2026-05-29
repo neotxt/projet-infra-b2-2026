@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos Agences – Ymmo</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="/index.html" class="logo">
+      <div class="logo-mark">Y</div>
+      <span class="logo-text">Ymm<span>o</span></span>
+    </a>
+    <nav class="nav">
+      <a href="/index.html">Accueil</a>
+      <a href="/acheter.html">Acheter</a>
+      <a href="/vendre.html">Vendre</a>
+      <a href="/agences.html" class="active">Nos agences</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <div class="header-actions" id="header-auth"></div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="page-banner">
+  <h1>Nos 12 Agences</h1>
+  <p>Un réseau national avec des experts locaux prêts à vous accompagner partout en France.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+    <!-- Carte France stylisée (SVG simplifié) -->
+    <div style="background:white;border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow);margin-bottom:40px;text-align:center">
+      <h3 style="color:var(--primary);margin-bottom:24px;font-size:1.1rem">Présence nationale</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <div style="display:flex;align-items:center;gap:6px;background:var(--primary);color:white;padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600">
+          🌟 Aix-en-Provence <small style="opacity:.7">(Siège)</small>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Paris
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Lyon
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Marseille
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Bordeaux
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Nice
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Toulouse
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Nantes
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Strasbourg
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Montpellier
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Rennes
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Grenoble
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--light);color:var(--primary);padding:8px 16px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;border:2px solid var(--border)">
+          📍 Lille
+        </div>
+      </div>
+    </div>
+
+    <!-- Grille des agences -->
+    <div id="agences-grid" class="cards-grid">
+      <div class="loader"><div class="spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Vous ne trouvez pas d'agence près de chez vous ?</h2>
+  <p>Contactez notre siège à Aix-en-Provence. Notre équipe vous orientera vers le bon interlocuteur.</p>
+  <div class="cta-actions">
+    <a href="/contact.html" class="btn btn-accent btn-lg">Nous contacter</a>
+    <a href="tel:0442000000" class="btn btn-outline-white btn-lg">📞 04 42 00 00 00</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span style="color:rgba(255,255,255,.6)">© 2025 Ymmo – Tous droits réservés</span>
+    <a href="/index.html" style="color:rgba(255,255,255,.6)">Retour à l'accueil</a>
+  </div>
+</footer>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const grid = document.getElementById("agences-grid");
+  try {
+    const agences = await Api.getAgences();
+    if (!agences.length) {
+      grid.innerHTML = `<div class="empty-state"><p>Aucune agence trouvée.</p></div>`;
+      return;
+    }
+    grid.innerHTML = agences.map(a => `
+      <div class="agence-card">
+        <div>
+          <div class="agence-city">${a.ville}</div>
+          <div class="agence-name">${a.nom}</div>
+        </div>
+        <div class="agence-info">📍 ${a.adresse}, ${a.code_postal}</div>
+        ${a.telephone ? `<div class="agence-info">📞 ${a.telephone}</div>` : ""}
+        ${a.email ? `<div class="agence-info">✉️ ${a.email}</div>` : ""}
+        <div class="agence-stats">
+          <div class="agence-stat">
+            <div class="agence-stat-num">${a.nb_biens || 0}</div>
+            <div class="agence-stat-lbl">Biens</div>
+          </div>
+          <div class="agence-stat">
+            <div class="agence-stat-num">${a.nb_agents || 0}</div>
+            <div class="agence-stat-lbl">Agents</div>
+          </div>
+        </div>
+        <a href="/contact.html?agence=${a.id}" class="btn btn-outline btn-sm">Contacter l'agence</a>
+      </div>`).join("");
+  } catch (err) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h3>Erreur de chargement</h3><p>${err.message}</p></div>`;
+  }
+});
+</script>
+</body>
+</html>

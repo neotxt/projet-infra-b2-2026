@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendre mon bien – Ymmo</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="/index.html" class="logo">
+      <div class="logo-mark">Y</div>
+      <span class="logo-text">Ymm<span>o</span></span>
+    </a>
+    <nav class="nav">
+      <a href="/index.html">Accueil</a>
+      <a href="/acheter.html">Acheter</a>
+      <a href="/vendre.html" class="active">Vendre</a>
+      <a href="/agences.html">Nos agences</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <div class="header-actions" id="header-auth"></div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section style="background:linear-gradient(135deg,var(--primary),var(--primary-xl));padding:80px 24px;text-align:center;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600') center/cover;opacity:.1"></div>
+  <div style="position:relative;max-width:700px;margin:0 auto">
+    <span class="hero-badge">💼 Vendez avec Ymmo</span>
+    <h1 style="color:white;font-size:clamp(2rem,4vw,3rem);font-weight:800;margin:16px 0">Vendez votre bien au <em style="color:var(--accent);font-style:normal">meilleur prix</em></h1>
+    <p style="color:rgba(255,255,255,.8);font-size:1.1rem;margin-bottom:32px">Nos agents experts vous accompagnent de l'estimation à la signature. Rapidité, transparence, performance.</p>
+    <a href="#estimation" class="btn btn-accent btn-lg">📊 Estimer mon bien</a>
+  </div>
+</section>
+
+<!-- ÉTAPES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Notre processus</span>
+      <h2>Vendre avec Ymmo en 5 étapes</h2>
+      <p>Un accompagnement complet et personnalisé pour concrétiser votre vente rapidement.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Estimation gratuite</h3>
+        <p>Nos agents évaluent précisément votre bien grâce à notre outil d'analyse de marché et une visite sur place.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Mise en valeur</h3>
+        <p>Photos professionnelles, visite virtuelle 3D, annonce rédigée par nos experts et diffusée sur notre plateforme.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Visites qualifiées</h3>
+        <p>Nous sélectionnons et qualifions les acheteurs potentiels pour vous garantir des visites productives.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Négociation</h3>
+        <p>Nos agents négocient en votre nom pour obtenir le prix le plus juste dans les meilleurs délais.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <h3>Signature & clés</h3>
+        <p>Accompagnement jusqu'à la signature chez le notaire et la remise des clés à l'acheteur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">58</div>
+        <div class="stat-label">Jours de délai moyen de vente</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Du prix de mise en vente obtenu</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">850+</div>
+        <div class="stat-label">Ventes réalisées</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4,9/5</div>
+        <div class="stat-label">Satisfaction client</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATION -->
+<section class="section section-alt" id="estimation">
+  <div class="container" style="max-width:760px">
+    <div class="section-header">
+      <span class="overline">Outil d'estimation</span>
+      <h2>Estimez votre bien gratuitement</h2>
+      <p>Remplissez ce formulaire et un de nos agents vous contactera dans les 24h avec une estimation détaillée.</p>
+    </div>
+
+    <div style="background:white;border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-lg)">
+      <form id="form-estimation" onsubmit="envoyerEstimation(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type de bien <span class="required">*</span></label>
+            <select class="form-control" id="e-type" required>
+              <option value="">Sélectionner</option>
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+              <option value="villa">Villa</option>
+              <option value="studio">Studio</option>
+              <option value="bureau">Bureau</option>
+              <option value="local_commercial">Local commercial</option>
+              <option value="terrain">Terrain</option>
+              <option value="immeuble">Immeuble</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ville <span class="required">*</span></label>
+            <input type="text" class="form-control" id="e-ville" required placeholder="Paris, Lyon…">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Surface (m²) <span class="required">*</span></label>
+            <input type="number" class="form-control" id="e-surface" required placeholder="ex. 85" min="1">
+          </div>
+          <div class="form-group">
+            <label>Nombre de pièces</label>
+            <input type="number" class="form-control" id="e-pieces" placeholder="ex. 3" min="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Année de construction</label>
+            <input type="number" class="form-control" id="e-annee" placeholder="ex. 1990" min="1800" max="2025">
+          </div>
+          <div class="form-group">
+            <label>État général</label>
+            <select class="form-control" id="e-etat">
+              <option value="excellent">Excellent état</option>
+              <option value="bon">Bon état</option>
+              <option value="a_rafraichir">À rafraîchir</option>
+              <option value="a_renover">À rénover</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Équipements</label>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+            <label class="checkbox-group"><input type="checkbox" id="e-parking"> Parking/Garage</label>
+            <label class="checkbox-group"><input type="checkbox" id="e-jardin"> Jardin</label>
+            <label class="checkbox-group"><input type="checkbox" id="e-balcon"> Balcon/Terrasse</label>
+            <label class="checkbox-group"><input type="checkbox" id="e-piscine"> Piscine</label>
+            <label class="checkbox-group"><input type="checkbox" id="e-ascenseur"> Ascenseur</label>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);margin:24px 0 20px"></div>
+        <h3 style="font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:16px">Vos coordonnées</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom <span class="required">*</span></label>
+            <input type="text" class="form-control" id="e-prenom" required placeholder="Jean">
+          </div>
+          <div class="form-group">
+            <label>Nom <span class="required">*</span></label>
+            <input type="text" class="form-control" id="e-nom" required placeholder="Dupont">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" class="form-control" id="e-email" required placeholder="jean@exemple.fr">
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" class="form-control" id="e-tel" placeholder="06 00 00 00 00">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Informations complémentaires</label>
+          <textarea class="form-control" id="e-info" rows="3" placeholder="Vue mer, renovation récente, situation juridique…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-accent btn-full btn-lg" id="btn-estimation">
+          📩 Recevoir mon estimation gratuite
+        </button>
+        <p style="text-align:center;font-size:.8rem;color:var(--text-muted);margin-top:12px">
+          En soumettant ce formulaire, vous acceptez d'être contacté par un agent Ymmo.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- AVANTAGES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Pourquoi Ymmo ?</span>
+      <h2>Les avantages de vendre avec nous</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <h3>Analyse de marché IA</h3>
+        <p>Notre technologie analyse des milliers de transactions pour déterminer le prix optimal de votre bien.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Visibilité nationale</h3>
+        <p>Votre annonce est diffusée sur notre plateforme visitée par des milliers d'acheteurs chaque mois.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤝</div>
+        <h3>Accompagnement dédié</h3>
+        <p>Un agent dédié vous accompagne de la mise en vente jusqu'à la signature chez le notaire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span style="color:rgba(255,255,255,.6)">© 2025 Ymmo – Tous droits réservés</span>
+    <a href="/index.html" style="color:rgba(255,255,255,.6)">Retour à l'accueil</a>
+  </div>
+</footer>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script>
+async function envoyerEstimation(e) {
+  e.preventDefault();
+  const btn = document.getElementById("btn-estimation");
+  btn.disabled = true; btn.textContent = "Envoi en cours…";
+  await new Promise(r => setTimeout(r, 1200));
+  Toast.show("Demande d'estimation envoyée ! Un agent vous contactera sous 24h. ✅", "success", 7000);
+  document.getElementById("form-estimation").reset();
+  btn.disabled = false; btn.textContent = "📩 Recevoir mon estimation gratuite";
+}
+</script>
+</body>
+</html>
